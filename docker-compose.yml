@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=qa
+      - JWT_SECRET=404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
+      - CAT_API_KEY=live_kscIJFCD6jp1VuKNH2M58Y8mdUNKP4vIRMuaOPitHcqWwuc5DmKsELUabpJV9sVM
+    networks:
+      - cat-net
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - cat-net
+
+networks:
+  cat-net:
+    driver: bridge

@@ -1,0 +1,38 @@
+<header class="glass-header">
+  <div class="header-content">
+    <div style="display: flex; align-items: center; gap: 0.5rem;">
+      <span class="material-symbols-outlined" style="color: var(--primary-color);">pets</span>
+      <h1 style="color: var(--primary-color); font-size: 1.25rem;">FelineFinder</h1>
+    </div>
+    
+    <div style="display: flex; align-items: center; gap: 0.5rem;" *ngIf="authService.isLoggedIn()">
+      <!-- <div style="text-align: right;" class="hidden md:block">
+        <p style="font-size: 0.875rem; font-weight: 700; color: var(--text-main); margin: 0;">{{ user?.name }}</p>
+        <p style="font-size: 0.75rem; color: var(--text-secondary); margin: 0;">{{ user?.email }}</p>
+      </div> -->
+
+      <a routerLink="/profile" class="btn" style="padding: 0.5rem; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;" title="Ver Perfil">
+        <span class="material-symbols-outlined">account_circle</span>
+      </a>
+
+      <button (click)="logout()" class="btn" style="padding: 0.5rem; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;" title="Cerrar Sesión">
+        <span class="material-symbols-outlined">logout</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="main-content">
+  <router-outlet></router-outlet>
+</main>
+
+<nav class="bottom-nav" *ngIf="authService.isLoggedIn()">
+  <a routerLink="/breeds" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-item">
+    <span class="material-symbols-outlined">home</span>
+    <span>Inicio</span>
+  </a>
+  <a routerLink="/breeds/search" routerLinkActive="active" class="nav-item">
+    <span class="material-symbols-outlined">search</span>
+    <span>Buscar</span>
+  </a>
+</nav>

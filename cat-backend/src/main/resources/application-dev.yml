@@ -1,0 +1,37 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:catdb_dev
+    driverClassName: org.h2.Driver
+    username: sa
+    password: password
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    defer-datasource-initialization: true
+  sql:
+    init:
+      mode: always
+      data-locations: classpath:admin.sql
+
+app:
+  security:
+    jwt:
+      secret: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
+      expiration-ms: 86400000 # 24 hours
+  external-api:
+    the-cat-api:
+      url: https://api.thecatapi.com/v1
+      key: live_kscIJFCD6jp1VuKNH2M58Y8mdUNKP4vIRMuaOPitHcqWwuc5DmKsELUabpJV9sVM
+
+logging:
+  level:
+    org.springframework.security: DEBUG

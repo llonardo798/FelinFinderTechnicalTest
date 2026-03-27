@@ -1,0 +1,84 @@
+<div style="min-height: 80vh; display: flex; align-items: center; justify-content: center; padding: 2rem;">
+  <div class="card" style="width: 100%; max-width: 500px; padding: 2.5rem;">
+    <div style="text-align: center; margin-bottom: 2rem;">
+      <div style="display: inline-flex; padding: 1rem; background: #ffefee; border-radius: 50%; margin-bottom: 1rem;">
+        <span class="material-symbols-outlined" style="color: var(--primary-color); font-size: 2rem;">person_add</span>
+      </div>
+      <h2 style="font-size: 1.75rem; margin-bottom: 0.5rem;">Crear Cuenta</h2>
+      <p style="color: var(--text-secondary); font-size: 0.875rem;">Únete a nuestra comunidad de amantes felinos</p>
+    </div>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+        <div class="form-group">
+          <label for="firstName" class="form-label">Nombre</label>
+          <input type="text" id="firstName" formControlName="firstName" class="input-control" placeholder="Nombre">
+          <div *ngIf="registerForm.get('firstName')?.touched && registerForm.get('firstName')?.invalid" class="error-box" style="padding: 0.5rem; margin-top: 0.5rem; font-size: 0.7rem;">
+            Nombre inválido.
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="lastName" class="form-label">Apellido</label>
+          <input type="text" id="lastName" formControlName="lastName" class="input-control" placeholder="Apellido">
+          <div *ngIf="registerForm.get('lastName')?.touched && registerForm.get('lastName')?.invalid" class="error-box" style="padding: 0.5rem; margin-top: 0.5rem; font-size: 0.7rem;">
+            Apellido inválido.
+          </div>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 1rem;">
+        <div class="form-group">
+          <label for="username" class="form-label">Usuario</label>
+          <input type="text" id="username" formControlName="username" class="input-control" placeholder="Tu usuario">
+          <div *ngIf="registerForm.get('username')?.touched && registerForm.get('username')?.invalid" class="error-box" style="padding: 0.5rem; margin-top: 0.5rem; font-size: 0.7rem;">
+            Mínimo 3 caracteres.
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="age" class="form-label">Edad</label>
+          <input type="number" id="age" formControlName="age" class="input-control" placeholder="Edad">
+          <div *ngIf="registerForm.get('age')?.touched && registerForm.get('age')?.invalid" class="error-box" style="padding: 0.5rem; margin-top: 0.5rem; font-size: 0.7rem;">
+            Edad requerida.
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email" class="form-label">Correo Electrónico</label>
+        <input type="email" id="email" formControlName="email" class="input-control" placeholder="ejemplo@correo.com">
+        <div *ngIf="registerForm.get('email')?.touched && registerForm.get('email')?.invalid" class="error-box" style="padding: 0.5rem; margin-top: 0.5rem;">
+          Ingrese un correo válido.
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password" class="form-label">Contraseña</label>
+        <input type="password" id="password" formControlName="password" class="input-control" placeholder="Tu contraseña">
+        <div *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.invalid" class="error-box" style="padding: 0.5rem; margin-top: 0.5rem;">
+          Mínimo 6 caracteres.
+        </div>
+      </div>
+
+      <div *ngIf="error" class="error-box">
+        {{ error }}
+      </div>
+
+      <div *ngIf="success" class="success-box">
+        {{ success }}
+      </div>
+
+      <button type="submit" [disabled]="registerForm.invalid || success" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+        Crear Cuenta
+      </button>
+    </form>
+
+    <div style="margin-top: 2rem; text-align: center; font-size: 0.875rem;">
+      <p style="color: var(--text-secondary);">
+        ¿Ya tienes una cuenta? 
+        <a routerLink="/auth/login" style="color: var(--primary-color); font-weight: 700; text-decoration: none;">Inicia Sesión</a>
+      </p>
+    </div>
+  </div>
+</div>

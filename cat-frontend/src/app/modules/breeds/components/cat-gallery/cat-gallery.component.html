@@ -1,0 +1,41 @@
+<div *ngIf="breed" style="margin-bottom: 2rem;">
+  <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+    <a routerLink="/breeds" class="btn btn-secondary" style="padding: 0.5rem; border-radius: 50%;">
+      <span class="material-symbols-outlined">arrow_back</span>
+    </a>
+    <h2 style="font-size: 2rem;">{{ breed.name }}</h2>
+  </div>
+  <p style="color: var(--text-secondary); line-height: 1.6; max-width: 800px;">{{ breed.description }}</p>
+</div>
+
+<div *ngIf="loading" style="text-align: center; padding: 5rem;">
+  <p>Cargando imágenes...</p>
+</div>
+
+<div *ngIf="!loading && images.length > 0" class="carousel-container">
+  <div class="carousel-wrapper">
+    <div *ngFor="let img of images; let i = index" 
+         class="carousel-slide" 
+         [class.active]="i === currentIndex">
+      <img [src]="img.url" [alt]="breed?.name" class="gallery-img">
+    </div>
+  </div>
+
+  <button class="carousel-btn prev" (click)="manualPrev()" aria-label="Anterior">
+    <span class="material-symbols-outlined">chevron_left</span>
+  </button>
+  <button class="carousel-btn next" (click)="manualNext()" aria-label="Siguiente">
+    <span class="material-symbols-outlined">chevron_right</span>
+  </button>
+
+  <div class="carousel-indicators">
+    <span *ngFor="let img of images; let i = index" 
+          class="indicator" 
+          [class.active]="i === currentIndex"></span>
+  </div>
+</div>
+
+<div *ngIf="!loading && images.length === 0" style="text-align: center; padding: 5rem; border: 2px dashed #e7e8e8; border-radius: 1rem;">
+  <p style="color: var(--text-secondary);">No se encontraron imágenes para esta raza.</p>
+  <a routerLink="/breeds" style="margin-top: 1rem; display: inline-block; color: var(--primary-color); font-weight: 700;">Volver al listado</a>
+</div>

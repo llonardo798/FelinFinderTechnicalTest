@@ -1,0 +1,64 @@
+<section style="margin-bottom: 2rem;">
+  <h2 style="font-size: 2rem; margin-bottom: 0.5rem;">Buscador</h2>
+  <p style="color: var(--text-secondary);">Encuentra información detallada sobre cualquier raza.</p>
+</section>
+
+<div class="form-group" style="position: relative; margin-bottom: 2rem;">
+  <span class="material-symbols-outlined" style="position: absolute; left: 1rem; top: 1rem; color: #767777;">search</span>
+  <input [formControl]="searchControl" type="text" placeholder="Escribe el nombre de una raza (ej. Abisinio)" class="input-control" style="padding-left: 3rem;">
+</div>
+
+<!-- Controles de Paginación -->
+<div *ngIf="!isSearching" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+  <div style="display: flex; align-items: center; gap: 0.5rem;">
+    <label class="form-label" style="margin-bottom: 0;">Mostrar:</label>
+    <select (change)="onLimitChange($event)" class="input-control" style="padding: 0.5rem; width: auto; background-color: white;">
+      <option *ngFor="let option of pageSizeOptions" [value]="option" [selected]="option === pageSize">{{ option }}</option>
+    </select>
+  </div>
+
+  <div style="display: flex; align-items: center; gap: 1rem;">
+    <button (click)="onPageChange(false)" [disabled]="currentPage === 0" class="btn btn-secondary" style="padding: 0.5rem 1rem;">
+      <span class="material-symbols-outlined">chevron_left</span>
+      Anterior
+    </button>
+    <span style="font-weight: 700; font-size: 0.875rem;">Página {{ currentPage + 1 }}</span>
+    <button (click)="onPageChange(true)" [disabled]="breeds.length < pageSize" class="btn btn-secondary" style="padding: 0.5rem 1rem;">
+      Siguiente
+      <span class="material-symbols-outlined">chevron_right</span>
+    </button>
+  </div>
+</div>
+
+<div *ngIf="loading" style="text-align: center; padding: 2rem;">
+  <p>Cargando...</p>
+</div>
+
+<div *ngIf="!loading && breeds.length > 0" class="card" style="padding: 0;">
+  <table style="width: 100%; border-collapse: collapse; text-align: left;">
+    <thead style="background-color: #f0f1f1;">
+      <tr style="font-size: 0.65rem; font-weight: 800; text-transform: uppercase; color: var(--text-secondary); letter-spacing: 0.1em;">
+        <th style="padding: 1rem 1.5rem;">Raza</th>
+        <th style="padding: 1rem 1.5rem;">Origen</th>
+        <th style="padding: 1rem 1.5rem;" class="hide-mobile">Temperamento</th>
+        <th style="padding: 1rem 1.5rem; text-align: right;">Acción</th>
+      </tr>
+    </thead>
+    <tbody style="font-size: 0.875rem;">
+      <tr *ngFor="let breed of breeds" style="border-top: 1px solid #e7e8e8;">
+        <td style="padding: 1rem 1.5rem; font-weight: 700;">{{ breed.name }}</td>
+        <td style="padding: 1rem 1.5rem; color: var(--text-secondary);">{{ breed.origin }}</td>
+        <td style="padding: 1rem 1.5rem; color: var(--text-secondary);" class="hide-mobile italic">{{ breed.temperament }}</td>
+        <td style="padding: 1rem 1.5rem; text-align: right;">
+          <a [routerLink]="['/breeds', breed.id]" style="color: var(--primary-color); font-weight: 800; text-decoration: none; font-size: 0.75rem; text-transform: uppercase;">
+            Ver Imágenes
+          </a>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div *ngIf="!loading && breeds.length === 0" style="text-align: center; padding: 3rem; border: 2px dashed #e7e8e8; border-radius: 1rem;">
+  <p style="color: var(--text-secondary);">No se encontraron más razas.</p>
+</div>
